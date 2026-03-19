@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --background: 228 33% 97%;
+    --foreground: 216 56% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 216 56% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 56% 11%;
+
+    --primary: 231 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 33% 95%;
+    --secondary-foreground: 216 56% 11%;
+
+    --muted: 228 28% 95%;
+    --muted-foreground: 216 18% 44%;
+
+    --accent: 228 33% 95%;
+    --accent-foreground: 216 56% 11%;
+
+    --destructive: 0 76% 64%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 28% 92%;
+    --input: 228 28% 92%;
+    --ring: 231 100% 55%;
+
+    --radius: 1rem;
+
+    /* IUOVA Custom Tokens */
+    --iuova-blue: 231 100% 55%;
+    --iuova-blue-dark: 231 85% 43%;
+    --iuova-navy: 216 56% 11%;
+    --iuova-navy-mid: 216 50% 15%;
+    --surface: 228 33% 97%;
+    --surface-card: 0 0% 100%;
+    --surface-mid: 228 33% 95%;
+    --text-primary: 216 56% 11%;
+    --text-secondary: 216 18% 44%;
+    --text-muted: 216 18% 55%;
+    --iuova-green: 160 100% 39%;
+    --iuova-orange: 22 100% 63%;
+    --iuova-red: 354 100% 64%;
+    --iuova-gold: 35 91% 55%;
+    --iuova-purple: 266 25% 51%;
+
+    --shadow: 0 2px 20px rgba(10,22,40,0.07);
+    --shadow-lg: 0 8px 48px rgba(10,22,40,0.13);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 216 18% 44%;
+    --sidebar-primary: 231 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 33% 95%;
+    --sidebar-accent-foreground: 216 56% 11%;
+    --sidebar-border: 228 28% 92%;
+    --sidebar-ring: 231 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--text-muted)); }
+
+/* Status pills */
+.status-pending { background: #FFF7E6; color: hsl(var(--iuova-orange)); }
+.status-matched { background: #E8FBF5; color: hsl(var(--iuova-green)); }
+.status-review { background: #EEF2FF; color: hsl(var(--iuova-blue)); }
+.status-closed { background: hsl(var(--surface-mid)); color: hsl(var(--text-muted)); }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+.animate-modal-in {
+  animation: modalIn 0.22s ease;
+}
+.animate-pulse-dot {
+  animation: pulse 2s infinite;
+}
